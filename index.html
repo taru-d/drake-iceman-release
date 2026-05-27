@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICEMAN</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #000000;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Toronto skyline made of sequins/dots */
+        .skyline {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 45%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .skyline canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            padding: 40px 20px;
+        }
+
+        /* Glitch text */
+        .title-wrapper {
+            position: relative;
+            text-align: center;
+        }
+
+        .title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(6rem, 18vw, 14rem);
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            line-height: 1;
+            text-align: center;
+            color: transparent;
+            background:
+                linear-gradient(
+                    180deg,
+                    #c8dce4 0%,
+                    #7a9bab 10%,
+                    #4a7080 25%,
+                    #8ab0bf 35%,
+                    #3d6070 50%,
+                    #7a9bab 65%,
+                    #4a7080 75%,
+                    #9bbcc8 85%,
+                    #c8dce4 95%,
+                    #6a8fa0 100%
+                );
+            -webkit-background-clip: text;
+            background-clip: text;
+            position: relative;
+            animation: glitch-main 2s infinite;
+            text-shadow: none;
+            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 6px rgba(100, 160, 180, 0.3));
+        }
+
+
+        .title::before,
+        .title::after {
+            content: 'ICEMAN';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(6rem, 18vw, 14rem);
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            line-height: 1;
+            color: transparent;
+            background: linear-gradient(180deg, #8ab0bf 0%, #4a7080 40%, #7a9bab 70%, #a8c8d4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .title::before {
+            animation: glitch-1 1.5s infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 40%, 0 40%);
+            z-index: -1;
+            filter: drop-shadow(0 0 3px rgba(100, 160, 180, 0.4));
+        }
+
+        .title::after {
+            animation: glitch-2 1.8s infinite;
+            clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+            z-index: -1;
+            filter: drop-shadow(0 0 3px rgba(100, 160, 180, 0.4));
+        }
+
+        @keyframes glitch-main {
+            0%, 85%, 100% { transform: none; }
+            86% { transform: skewX(-4deg) translateX(6px); }
+            87% { transform: skewX(5deg) translateX(-8px); }
+            88% { transform: skewX(-3deg) translateX(4px); }
+            89% { transform: none; }
+            92% { transform: skewX(3deg) translateX(-5px); }
+            93% { transform: skewX(-6deg) translateX(7px); }
+            94% { transform: translateX(-3px) translateY(2px); }
+            95% { transform: none; }
+        }
+
+        @keyframes glitch-1 {
+            0%, 80%, 100% { transform: none; opacity: 0; }
+            81% { transform: translateX(-8px) translateY(-3px); opacity: 1; }
+            82% { transform: translateX(10px) translateY(2px); opacity: 0.8; }
+            83% { transform: translateX(-6px) translateY(-1px); opacity: 1; }
+            84% { transform: translateX(4px); opacity: 0.6; }
+            85% { transform: none; opacity: 0; }
+            90% { transform: none; opacity: 0; }
+            91% { transform: translateX(7px) translateY(-2px); opacity: 1; }
+            92% { transform: translateX(-5px) translateY(3px); opacity: 0.7; }
+            93% { transform: translateX(3px); opacity: 1; }
+            94% { transform: none; opacity: 0; }
+        }
+
+        @keyframes glitch-2 {
+            0%, 78%, 100% { transform: none; opacity: 0; }
+            79% { transform: translateX(7px) translateY(3px); opacity: 1; }
+            80% { transform: translateX(-9px) translateY(-2px); opacity: 0.8; }
+            81% { transform: translateX(5px) translateY(1px); opacity: 1; }
+            82% { transform: translateX(-3px); opacity: 0.6; }
+            83% { transform: none; opacity: 0; }
+            88% { transform: none; opacity: 0; }
+            89% { transform: translateX(-6px) translateY(2px); opacity: 1; }
+            90% { transform: translateX(8px) translateY(-3px); opacity: 0.7; }
+            91% { transform: translateX(-4px); opacity: 1; }
+            92% { transform: none; opacity: 0; }
+        }
+
+        .subtitle {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(1.5rem, 4vw, 2.8rem);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: transparent;
+            background: linear-gradient(180deg, #c8dce4 0%, #6a8fa0 30%, #8ab0bf 60%, #c8dce4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            position: relative;
+            margin-top: 5px;
+            animation: glitch-sub 2.5s infinite;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 4px rgba(100, 160, 180, 0.2));
+        }
+
+        .subtitle::before,
+        .subtitle::after {
+            content: "Tanya's Listening Party";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: transparent;
+            background: linear-gradient(180deg, #8ab0bf 0%, #4a7080 50%, #7a9bab 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .subtitle::before {
+            animation: glitch-sub-1 2s infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+        }
+
+        .subtitle::after {
+            animation: glitch-sub-2 2.2s infinite;
+            clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+        }
+
+        @keyframes glitch-sub {
+            0%, 88%, 100% { transform: none; }
+            89% { transform: translateX(4px) skewX(-2deg); }
+            90% { transform: translateX(-5px) skewX(3deg); }
+            91% { transform: translateX(3px); }
+            92% { transform: none; }
+        }
+
+        @keyframes glitch-sub-1 {
+            0%, 85%, 100% { transform: none; opacity: 0; }
+            86% { transform: translateX(-4px); opacity: 0.8; }
+            87% { transform: translateX(5px); opacity: 0.6; }
+            88% { transform: translateX(-2px); opacity: 0.9; }
+            89% { transform: none; opacity: 0; }
+        }
+
+        @keyframes glitch-sub-2 {
+            0%, 82%, 100% { transform: none; opacity: 0; }
+            83% { transform: translateX(5px); opacity: 0.8; }
+            84% { transform: translateX(-4px); opacity: 0.6; }
+            85% { transform: translateX(3px); opacity: 0.9; }
+            86% { transform: none; opacity: 0; }
+        }
+
+        /* Image */
+        .album-wrapper {
+            position: relative;
+            width: clamp(280px, 50vw, 450px);
+            height: clamp(280px, 50vw, 450px);
+            margin: 10px 0;
+        }
+
+        .album-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 2px;
+            position: relative;
+            z-index: 1;
+            display: block;
+            mix-blend-mode: lighten;
+        }
+
+        /* Release date */
+        .release-info {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .release-date {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            letter-spacing: 0.1em;
+            color: transparent;
+            background: linear-gradient(180deg, #c8dce4 0%, #6a8fa0 30%, #8ab0bf 60%, #c8dce4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            position: relative;
+            animation: glitch-main 3.5s infinite;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 4px rgba(100, 160, 180, 0.2));
+        }
+
+        .release-time {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(1.4rem, 3vw, 2.2rem);
+            letter-spacing: 0.25em;
+            color: transparent;
+            background: linear-gradient(180deg, #a8c8d4 0%, #5a8090 50%, #8ab0bf 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: glitch-sub 4s infinite;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Scanlines overlay */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent 0px,
+                transparent 3px,
+                rgba(255, 255, 255, 0.008) 3px,
+                rgba(255, 255, 255, 0.008) 6px
+            );
+            pointer-events: none;
+            z-index: 12;
+        }
+
+        /* Falling owl snowflakes */
+        .owl-snow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .owl-flake {
+            position: absolute;
+            top: -40px;
+            width: 18px;
+            height: 18px;
+            opacity: 0.5;
+            animation: owl-fall linear infinite;
+        }
+
+        .owl-flake svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        @keyframes owl-fall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 0.5; }
+            25% { transform: translateY(25vh) rotate(5deg) translateX(8px); }
+            50% { transform: translateY(50vh) rotate(-3deg) translateX(-5px); opacity: 0.4; }
+            75% { transform: translateY(75vh) rotate(4deg) translateX(6px); }
+            100% { transform: translateY(105vh) rotate(-2deg) translateX(-3px); opacity: 0; }
+        }
+
+        /* Glitch flash bar */
+        .glitch-bar {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(200, 200, 200, 0.3);
+            pointer-events: none;
+            z-index: 13;
+            opacity: 0;
+            animation: glitch-bar-move 3s infinite;
+        }
+
+        @keyframes glitch-bar-move {
+            0%, 85%, 100% { opacity: 0; top: 0; }
+            86% { opacity: 1; top: 20%; }
+            87% { opacity: 0; top: 20%; }
+            89% { opacity: 1; top: 55%; }
+            90% { opacity: 0; top: 55%; }
+            92% { opacity: 1; top: 75%; }
+            93% { opacity: 0; top: 75%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="glitch-bar"></div>
+
+    <!-- Toronto skyline canvas -->
+    <div class="skyline">
+        <canvas id="skyline-canvas"></canvas>
+    </div>
+
+    <!-- Falling owls -->
+    <div class="owl-snow" id="owl-snow"></div>
+
+    <!-- Main content -->
+    <div class="container">
+        <div class="title-wrapper">
+            <h1 class="title">ICEMAN</h1>
+            <p class="subtitle">Tanya's Listening Party</p>
+        </div>
+
+        <div class="album-wrapper">
+            <img class="album-cover" src="album-cover.png" alt="Drake Iceman">
+        </div>
+
+        <div class="release-info">
+            <div class="release-date">MAY 15</div>
+            <div class="release-time">12:00 AM</div>
+        </div>
+    </div>
+
+    <script>
+        // --- Owl snowfall ---
+        const owlContainer = document.getElementById('owl-snow');
+        const owlCount = 40;
+
+        const owlSVG = `<svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#6a8fa0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M38 8 Q50 2 62 8"/>
+            <ellipse cx="50" cy="38" rx="28" ry="30"/>
+            <path d="M22 38 Q18 70 30 100 Q35 110 38 115 L38 122 L48 122 L48 115 Q50 110 52 115 L52 122 L62 122 L62 115 Q65 110 70 100 Q82 70 78 38"/>
+            <circle cx="40" cy="35" r="8"/>
+            <circle cx="60" cy="35" r="8"/>
+            <circle cx="40" cy="35" r="4"/>
+            <circle cx="60" cy="35" r="4"/>
+            <path d="M45 48 L50 55 L55 48"/>
+            <path d="M22 45 Q10 60 20 90 Q25 100 30 95 Q22 75 25 55"/>
+            <path d="M78 45 Q90 60 80 90 Q75 100 70 95 Q78 75 75 55"/>
+        </svg>`;
+
+        for (let i = 0; i < owlCount; i++) {
+            const owl = document.createElement('div');
+            owl.classList.add('owl-flake');
+            owl.innerHTML = owlSVG;
+            owl.style.left = Math.random() * 100 + '%';
+            owl.style.animationDuration = (Math.random() * 12 + 8) + 's';
+            owl.style.animationDelay = (Math.random() * 15) + 's';
+            owl.style.opacity = Math.random() * 0.3 + 0.2;
+            const size = Math.random() * 10 + 14;
+            owl.style.width = size + 'px';
+            owl.style.height = size + 'px';
+            owlContainer.appendChild(owl);
+        }
+
+        // --- Skyline with blue-tinted sequins ---
+        const canvas = document.getElementById('skyline-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resize() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const buildings = [
+            { x: 0.28, w: 0.014, h: 0.95, type: 'tower' },
+            { x: 0.272, w: 0.028, h: 0.55, type: 'tower-pod' },
+            { x: 0.05, w: 0.035, h: 0.45 },
+            { x: 0.09, w: 0.03, h: 0.55 },
+            { x: 0.13, w: 0.025, h: 0.4 },
+            { x: 0.16, w: 0.04, h: 0.62 },
+            { x: 0.21, w: 0.03, h: 0.5 },
+            { x: 0.24, w: 0.025, h: 0.42 },
+            { x: 0.32, w: 0.035, h: 0.58 },
+            { x: 0.36, w: 0.03, h: 0.7 },
+            { x: 0.40, w: 0.025, h: 0.48 },
+            { x: 0.43, w: 0.04, h: 0.65 },
+            { x: 0.48, w: 0.03, h: 0.55 },
+            { x: 0.52, w: 0.035, h: 0.72 },
+            { x: 0.56, w: 0.025, h: 0.45 },
+            { x: 0.59, w: 0.04, h: 0.6 },
+            { x: 0.64, w: 0.03, h: 0.5 },
+            { x: 0.67, w: 0.035, h: 0.68 },
+            { x: 0.72, w: 0.025, h: 0.42 },
+            { x: 0.75, w: 0.04, h: 0.58 },
+            { x: 0.80, w: 0.03, h: 0.52 },
+            { x: 0.84, w: 0.035, h: 0.63 },
+            { x: 0.88, w: 0.025, h: 0.4 },
+            { x: 0.92, w: 0.04, h: 0.55 },
+            { x: 0.96, w: 0.03, h: 0.45 },
+        ];
+
+        let sequins = [];
+
+        function generateSequins() {
+            sequins = [];
+            const w = canvas.width;
+            const h = canvas.height;
+
+            buildings.forEach(b => {
+                const bx = b.x * w;
+                const bw = b.w * w;
+                const bh = b.h * h;
+                const by = h - bh;
+
+                if (b.type === 'tower') {
+                    for (let y = by; y < h; y += 4) {
+                        sequins.push({ x: bx + Math.random() * bw, y: y, size: Math.random() * 1.5 + 0.8, twinkle: Math.random() * Math.PI * 2, blue: Math.random() > 0.5 });
+                    }
+                    for (let i = 0; i < 8; i++) {
+                        sequins.push({ x: bx + bw/2 + (Math.random() - 0.5) * 3, y: by - Math.random() * 15, size: Math.random() * 1.2 + 0.8, twinkle: Math.random() * Math.PI * 2, blue: Math.random() > 0.4 });
+                    }
+                } else if (b.type === 'tower-pod') {
+                    for (let i = 0; i < 40; i++) {
+                        const angle = Math.random() * Math.PI * 2;
+                        const rx = bw / 2;
+                        const ry = 8;
+                        sequins.push({ x: bx + bw/2 + Math.cos(angle) * rx * Math.random(), y: by + Math.sin(angle) * ry, size: Math.random() * 1.5 + 1, twinkle: Math.random() * Math.PI * 2, blue: Math.random() > 0.4 });
+                    }
+                } else {
+                    const density = 3;
+                    for (let y = by; y < h; y += density) {
+                        sequins.push({ x: bx + (Math.random() - 0.5) * 2, y: y, size: Math.random() * 1.5 + 0.8, twinkle: Math.random() * Math.PI * 2, blue: Math.random() > 0.6 });
+                    }
+                    for (let y = by; y < h; y += density) {
+                        sequins.push({ x: bx + bw + (Math.random() - 0.5) * 2, y: y, size: Math.random() * 1.5 + 0.8, twinkle: Math.random() * Math.PI * 2, blue: Math.random() > 0.6 });
+                    }
+                    for (let x = bx; x < bx + bw; x += density) {
+                        sequins.push({ x: x, y: by + (Math.random() - 0.5) * 2, size: Math.random() * 1.5 + 0.8, twinkle: Math.random() * Math.PI * 2, blue: Math.random() > 0.6 });
+                    }
+                    const windowCount = Math.floor((bw * bh) / 80);
+                    for (let i = 0; i < windowCount; i++) {
+                        sequins.push({
+                            x: bx + Math.random() * bw,
+                            y: by + Math.random() * bh,
+                            size: Math.random() * 1.2 + 0.5,
+                            twinkle: Math.random() * Math.PI * 2,
+                            blue: Math.random() > 0.5
+                        });
+                    }
+                }
+            });
+
+            for (let i = 0; i < 80; i++) {
+                sequins.push({
+                    x: Math.random() * w,
+                    y: h * 0.3 + Math.random() * h * 0.7,
+                    size: Math.random() * 0.8 + 0.3,
+                    twinkle: Math.random() * Math.PI * 2,
+                    blue: Math.random() > 0.5
+                });
+            }
+        }
+
+        generateSequins();
+        window.addEventListener('resize', () => { resize(); generateSequins(); });
+
+        let time = 0;
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            time += 0.02;
+
+            sequins.forEach(s => {
+                const brightness = 0.3 + 0.7 * Math.abs(Math.sin(time * 1.5 + s.twinkle));
+                const alpha = brightness * (0.4 + Math.random() * 0.2);
+
+                let r, g, b;
+                if (s.blue) {
+                    r = 120 + Math.floor(brightness * 50);
+                    g = 160 + Math.floor(brightness * 60);
+                    b = 210 + Math.floor(brightness * 45);
+                } else {
+                    r = 180 + Math.floor(brightness * 75);
+                    g = 180 + Math.floor(brightness * 75);
+                    b = 190 + Math.floor(brightness * 65);
+                }
+
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size * brightness, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+                ctx.fill();
+
+                if (brightness > 0.85) {
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.size * 0.4, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${brightness * 0.6})`;
+                    ctx.fill();
+                }
+            });
+
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
